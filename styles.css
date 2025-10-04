@@ -1,0 +1,188 @@
+/* Cosmic Futuristic Theme */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Roboto', Arial, sans-serif;
+    background: #0a1026;
+    color: #e0e6ed;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+header.hero {
+    position: relative;
+    background: linear-gradient(120deg, #1e2340 0%, #2a3a5c 100%);
+    color: #fff;
+    text-align: center;
+    padding: 4rem 1rem 2.5rem 1rem;
+    overflow: hidden;
+    box-shadow: 0 0 40px 0 #0ff2ff33;
+}
+.hero-bg-animation {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 0;
+    pointer-events: none;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at 50% 20%, rgba(0,255,255,0.18) 0%, rgba(0,0,0,0.0) 70%),
+                radial-gradient(ellipse at 80% 60%, rgba(0,255,128,0.12) 0%, rgba(0,0,0,0.0) 70%);
+}
+.hero-bg-animation::before, .hero-bg-animation::after {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    left: -50%;
+    top: -50%;
+    background: repeating-radial-gradient(circle at 30% 40%, #fff 0 1px, transparent 1px 100px),
+                repeating-radial-gradient(circle at 70% 60%, #fff 0 1px, transparent 1px 120px);
+    opacity: 0.18;
+    animation: stars-move 60s linear infinite;
+}
+.hero-bg-animation::after {
+    background: linear-gradient(120deg, rgba(0,255,255,0.12) 0%, rgba(0,255,128,0.10) 100%);
+    opacity: 0.22;
+    filter: blur(32px);
+    animation: aurora-move 18s ease-in-out infinite alternate;
+}
+@keyframes stars-move {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(40px); }
+}
+@keyframes aurora-move {
+    0% { transform: scaleX(1) scaleY(1); }
+    100% { transform: scaleX(1.2) scaleY(1.1) translateY(-20px); }
+}
+header.hero h1 {
+    font-family: 'Orbitron', 'Roboto', Arial, sans-serif;
+    font-size: 2.8rem;
+    letter-spacing: 2px;
+    text-shadow: 0 0 16px #00fff7, 0 0 32px #00ffb3;
+    z-index: 1;
+    position: relative;
+}
+header.hero .subtitle {
+    font-family: 'Roboto', Arial, sans-serif;
+    font-size: 1.3rem;
+    margin: 0.5rem 0 1.5rem 0;
+    color: #b2fff7;
+    text-shadow: 0 0 8px #00fff7;
+    z-index: 1;
+    position: relative;
+}
+header.hero nav {
+    margin-top: 1rem;
+    z-index: 1;
+    position: relative;
+}
+header.hero nav a {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 1rem;
+    font-weight: 500;
+    font-family: 'Orbitron', 'Roboto', Arial, sans-serif;
+    letter-spacing: 1px;
+    transition: color 0.2s, text-shadow 0.2s;
+    text-shadow: 0 0 8px #00fff7;
+}
+header.hero nav a:hover {
+    color: #00fff7;
+    text-shadow: 0 0 16px #00fff7, 0 0 32px #00ffb3;
+}
+.section {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 2rem 1rem;
+    background: rgba(20, 34, 61, 0.92);
+    border-radius: 16px;
+    box-shadow: 0 4px 32px rgba(0,255,255,0.08);
+    border: 1px solid rgba(0,255,255,0.08);
+}
+.section h2 {
+    font-family: 'Orbitron', 'Roboto', Arial, sans-serif;
+    color: #00fff7;
+    text-shadow: 0 0 8px #00fff7;
+    margin-bottom: 1rem;
+}
+.stories .story {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #233554;
+    background: rgba(0,255,255,0.03);
+    border-radius: 8px;
+    box-shadow: 0 0 8px #00fff722;
+}
+.stories .story:last-child {
+    border-bottom: none;
+}
+.stories .story h3 {
+    font-family: 'Orbitron', 'Roboto', Arial, sans-serif;
+    color: #00ffb3;
+    text-shadow: 0 0 6px #00ffb3;
+}
+.contact form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.contact input, .contact textarea {
+    padding: 0.7rem;
+    border: none;
+    border-radius: 6px;
+    background: #112240;
+    color: #e0e6ed;
+    font-size: 1rem;
+    box-shadow: 0 0 8px #00fff733;
+    outline: none;
+    transition: box-shadow 0.2s;
+}
+.contact input:focus, .contact textarea:focus {
+    box-shadow: 0 0 16px #00fff7;
+}
+.contact button {
+    background: linear-gradient(90deg, #00fff7 0%, #00ffb3 100%);
+    color: #1e3c72;
+    border: none;
+    border-radius: 6px;
+    padding: 0.8rem;
+    font-size: 1rem;
+    font-weight: bold;
+    font-family: 'Orbitron', 'Roboto', Arial, sans-serif;
+    cursor: pointer;
+    box-shadow: 0 0 16px #00fff7;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+.contact button:hover {
+    background: linear-gradient(90deg, #00ffb3 0%, #00fff7 100%);
+    box-shadow: 0 0 32px #00fff7;
+}
+footer {
+    text-align: center;
+    padding: 1.5rem 0;
+    background: #112240;
+    color: #7b9acc;
+    font-size: 0.95rem;
+    margin-top: 2rem;
+    box-shadow: 0 0 24px #00fff711;
+}
+.weather-card {
+    transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+    cursor: pointer;
+}
+.weather-card.active, .weather-card:hover {
+    transform: translateY(-8px) scale(1.04);
+    box-shadow: 0 0 24px #00fff7, 0 0 48px #00ffb3;
+    background: rgba(0,255,255,0.10);
+    z-index: 2;
+}
+@media (max-width: 600px) {
+    header.hero h1 {
+        font-size: 2rem;
+    }
+    .section {
+        padding: 1.2rem 0.5rem;
+    }
+}

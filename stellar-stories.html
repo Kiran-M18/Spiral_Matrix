@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stellar Stories: Space Weather Through the Eyes of Earthlings</title>
+    <!-- Google Fonts: Orbitron and Roboto -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script>
+      tailwind = {
+        darkMode: 'class',
+      }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="relative">
+    <video id="main-bg-video" class="fixed top-0 left-0 w-full h-full object-cover z-[-10] opacity-80 pointer-events-none" autoplay loop muted playsinline aria-hidden="true">
+        <source src="c:/Users/Kiran/Downloads/STARSCAPES [4K] Stunning AstroLapse Ambient Film with Space Music for Deep Relaxation & Sleep - Nature Relaxation Films (480p, h264).mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <header class="hero relative overflow-hidden bg-gradient-to-br from-[#1e2340] to-[#2a3a5c] text-white text-center shadow-2xl">
+        <button id="dark-toggle" aria-label="Toggle dark mode" class="absolute top-4 right-4 z-20 bg-cyan-400/80 hover:bg-cyan-300 text-[#1e2340] font-bold py-2 px-4 rounded-full shadow-lg transition-all ring-2 ring-cyan-300 focus:outline-none focus:ring-4 focus:ring-cyan-200 dark:bg-[#1e2340] dark:text-cyan-200 dark:ring-cyan-700 dark:shadow-cyan-400/40 aurora-glow">
+            <span id="dark-toggle-icon">🌙</span>
+        </button>
+        <canvas id="star-canvas" class="absolute inset-0 w-full h-full z-0"></canvas>
+        <div class="hero-bg-animation absolute inset-0 z-0"></div>
+        <nav class="main-nav flex flex-wrap justify-center gap-4 py-4 z-10 relative" aria-label="Main navigation">
+            <a href="#home" class="hover:text-cyan-400 focus:text-cyan-400 transition-colors px-2 py-1 rounded focus:outline-none focus:ring-2 focus:ring-cyan-400">Home</a>
+            <a href="#about" class="hover:text-cyan-400 focus:text-cyan-400 transition-colors px-2 py-1 rounded focus:outline-none focus:ring-2 focus:ring-cyan-400">About</a>
+            <a href="#space-weather" class="hover:text-cyan-400 focus:text-cyan-400 transition-colors px-2 py-1 rounded focus:outline-none focus:ring-2 focus:ring-cyan-400">Space Weather</a>
+            <a href="#human-stories" class="hover:text-cyan-400 focus:text-cyan-400 transition-colors px-2 py-1 rounded focus:outline-none focus:ring-2 focus:ring-cyan-400">Human Stories</a>
+            <a href="#gallery" class="hover:text-cyan-400 focus:text-cyan-400 transition-colors px-2 py-1 rounded focus:outline-none focus:ring-2 focus:ring-cyan-400">Gallery</a>
+            <a href="#contact" class="hover:text-cyan-400 focus:text-cyan-400 transition-colors px-2 py-1 rounded focus:outline-none focus:ring-2 focus:ring-cyan-400">Contact</a>
+        </nav>
+        <h1 class="font-orbitron text-4xl md:text-5xl font-bold tracking-wide drop-shadow-lg z-10 relative">Stellar Stories</h1>
+        <p class="subtitle text-cyan-200 text-lg md:text-xl mt-2 mb-4 z-10 relative">Exploring how cosmic weather shapes our earthly lives</p>
+        <a href="#space-weather" class="cta-btn inline-block bg-cyan-400 hover:bg-cyan-300 text-[#1e2340] font-bold py-2 px-6 rounded-full shadow-lg transition-colors z-10 relative">Discover Space Weather</a>
+    </header>
+    <main>
+        <section id="about" class="section max-w-3xl mx-auto my-8 p-6 bg-white/5 rounded-xl shadow-lg backdrop-blur-md">
+            <h2 class="font-orbitron text-2xl md:text-3xl text-cyan-300 mb-2">About</h2>
+            <p class="text-base md:text-lg text-cyan-100">Space weather refers to the dynamic environmental conditions in space driven by the Sun, including solar flares, geomagnetic storms, and cosmic rays. These phenomena can impact technology, health, and daily life on Earth.</p>
+        </section>
+        <section id="space-weather" class="section space-weather max-w-5xl mx-auto my-8 p-6 bg-white/5 rounded-xl shadow-lg backdrop-blur-md">
+            <h2 class="font-orbitron text-2xl md:text-3xl text-cyan-300 mb-4">Space Weather</h2>
+            <div class="weather-cards grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="weather-card bg-cyan-900/40 rounded-lg p-4 shadow-md hover:shadow-cyan-400/40 transition-all">
+                    <h3 class="font-orbitron text-lg text-cyan-200 mb-1">Solar Flares</h3>
+                    <p class="text-cyan-100 text-sm">Sudden bursts of energy from the Sun that can disrupt communications and power grids.</p>
+                </div>
+                <div class="weather-card bg-cyan-900/40 rounded-lg p-4 shadow-md hover:shadow-cyan-400/40 transition-all">
+                    <h3 class="font-orbitron text-lg text-cyan-200 mb-1">Geomagnetic Storms</h3>
+                    <p class="text-cyan-100 text-sm">Disturbances in Earth's magnetic field caused by solar wind, affecting satellites and navigation.</p>
+                </div>
+                <div class="weather-card bg-cyan-900/40 rounded-lg p-4 shadow-md hover:shadow-cyan-400/40 transition-all">
+                    <h3 class="font-orbitron text-lg text-cyan-200 mb-1">Auroras</h3>
+                    <p class="text-cyan-100 text-sm">Natural light displays in polar skies, created by charged particles from the Sun interacting with Earth's atmosphere.</p>
+                </div>
+                <div class="weather-card bg-cyan-900/40 rounded-lg p-4 shadow-md hover:shadow-cyan-400/40 transition-all">
+                    <h3 class="font-orbitron text-lg text-cyan-200 mb-1">Cosmic Rays</h3>
+                    <p class="text-cyan-100 text-sm">High-energy particles from space that can pose risks to astronauts and technology.</p>
+                </div>
+            </div>
+        </section>
+        <section id="human-stories" class="section human-stories max-w-4xl mx-auto my-16 p-8 bg-white/5 rounded-2xl shadow-2xl backdrop-blur-md">
+            <h2 class="font-orbitron text-3xl md:text-4xl text-cyan-300 mb-8 text-center">Human Stories</h2>
+            <div class="stories-timeline flex flex-col gap-16">
+                <div class="story-event mb-0 p-8 bg-cyan-900/40 rounded-xl shadow-lg">
+                    <span class="story-date block text-cyan-400 font-bold mb-2 text-lg">Halloween 2003</span>
+                    <div class="story-content">
+                        <h4 class="font-orbitron text-2xl text-cyan-200 mb-2">Solar Superstorm</h4>
+                        <p class="text-cyan-100 text-lg">A period of intense solar activity involving three large sunspot regions led to powerful geomagnetic storms. Impacts included a blackout in Northern Europe, airlines rerouting flights to avoid high radiation areas, and numerous anomalies in satellites.</p>
+                        <button class="mt-4 px-6 py-2 bg-cyan-400 hover:bg-cyan-300 text-[#1e2340] font-bold rounded-full shadow-lg transition-colors story-video-btn" data-video="c:/Users/Kiran/Downloads/invideo-ai-1080 When the Sun Knocked Out Power_ 2003's S 2025-10-04.mp4">Watch Video</button>
+                    </div>
+                </div>
+                <div class="story-event mb-0 p-8 bg-cyan-900/40 rounded-xl shadow-lg">
+                    <span class="story-date block text-cyan-400 font-bold mb-2 text-lg">March 1989</span>
+                    <div class="story-content">
+                        <h4 class="font-orbitron text-2xl text-cyan-200 mb-2">Canadian Power Grid Collapse</h4>
+                        <p class="text-cyan-100 text-lg">A powerful solar flare was linked to the collapse of power grids in Canada.</p>
+                        <button class="mt-4 px-6 py-2 bg-cyan-400 hover:bg-cyan-300 text-[#1e2340] font-bold rounded-full shadow-lg transition-colors story-video-btn" data-video="c:/Users/Kiran/Downloads/invideo-ai-1080 When the Sun Killed the Lights_ 1989's P 2025-10-04.mp4">Watch Video</button>
+                    </div>
+                </div>
+                <div class="story-event mb-0 p-8 bg-cyan-900/40 rounded-xl shadow-lg">
+                    <span class="story-date block text-cyan-400 font-bold mb-2 text-lg">April 2, 2001</span>
+                    <div class="story-content">
+                        <h4 class="font-orbitron text-2xl text-cyan-200 mb-2">Largest Solar Flare</h4>
+                        <p class="text-cyan-100 text-lg">The sun unleashed the largest solar flare ever recorded, observed by the SOHO satellite.</p>
+                        <button class="mt-4 px-6 py-2 bg-cyan-400 hover:bg-cyan-300 text-[#1e2340] font-bold rounded-full shadow-lg transition-colors story-video-btn" data-video="c:/Users/Kiran/Downloads/invideo-ai-720 You Won’t Believe How Big This Solar Fla 2025-10-04.mp4">Watch Video</button>
+                    </div>
+                </div>
+                <div class="story-event mb-0 p-8 bg-cyan-900/40 rounded-xl shadow-lg">
+                    <span class="story-date block text-cyan-400 font-bold mb-2 text-lg">1969</span>
+                    <div class="story-content">
+                        <h4 class="font-orbitron text-2xl text-cyan-200 mb-2">Apollo Astronaut</h4>
+                        <p class="text-cyan-100 text-lg">"Solar flares made us rethink our mission timelines for safety."</p>
+                        <button class="mt-4 px-6 py-2 bg-cyan-400 hover:bg-cyan-300 text-[#1e2340] font-bold rounded-full shadow-lg transition-colors story-video-btn" data-video="c:/Users/Kiran/Downloads/apollo-1969.mp4">Watch Video</button>
+                    </div>
+                </div>
+                <div class="story-event mb-0 p-8 bg-cyan-900/40 rounded-xl shadow-lg">
+                    <span class="story-date block text-cyan-400 font-bold mb-2 text-lg">1989</span>
+                    <div class="story-content">
+                        <h4 class="font-orbitron text-2xl text-cyan-200 mb-2">Canadian Power Engineer</h4>
+                        <p class="text-cyan-100 text-lg">"A geomagnetic storm caused a blackout across Quebec. We learned how space weather can affect millions."</p>
+                        <button class="mt-4 px-6 py-2 bg-cyan-400 hover:bg-cyan-300 text-[#1e2340] font-bold rounded-full shadow-lg transition-colors story-video-btn" data-video="c:/Users/Kiran/Downloads/invideo-ai-720 The Solar Flare That Changed Apollo Miss 2025-10-04.mp4">Watch Video</button>
+                    </div>
+                </div>
+                <div class="story-event mb-0 p-8 bg-cyan-900/40 rounded-xl shadow-lg">
+                    <span class="story-date block text-cyan-400 font-bold mb-2 text-lg">2023</span>
+                    <div class="story-content">
+                        <h4 class="font-orbitron text-2xl text-cyan-200 mb-2">Alaskan Farmer</h4>
+                        <p class="text-cyan-100 text-lg">"The auroras were so bright, it felt like daylight at midnight!"</p>
+                        <button class="mt-4 px-6 py-2 bg-cyan-400 hover:bg-cyan-300 text-[#1e2340] font-bold rounded-full shadow-lg transition-colors story-video-btn" data-video="c:/Users/Kiran/Downloads/invideo-ai-1080 Alaska’s Midnight Sun_ The Night the Sky 2025-10-04 (1).mp4">Watch Video</button>
+                    </div>
+                </div>
+                <div class="story-event mb-0 p-8 bg-cyan-900/40 rounded-xl shadow-lg">
+                    <span class="story-date block text-cyan-400 font-bold mb-2 text-lg">Potential Catastrophe</span>
+                    <div class="story-content">
+                        <h4 class="font-orbitron text-2xl text-cyan-200 mb-2">The High-Impact Historical & Hypothetical Stories</h4>
+                        <p class="text-cyan-100 text-lg mb-4">These stories discuss the history and future risk of severe space weather events on our modern technology.<br><br>
+                            <b>"When the Sun Strikes: How space weather impacts our high-tech world"</b> (NSF NCAR/UCAR):<br>
+                            A lecture or documentary-style video that explains what space weather is, how solar flares and CMEs form, and the serious impact they can have on our infrastructure (GPS, power grids, aviation).<br><br>
+                            <b>"Could Solar Storms Destroy Civilization?"</b> (Kurzgesagt – In a Nutshell):<br>
+                            Explores hypothetical but realistic worst-case scenarios, like a repeat of the 1859 Carrington Event, and the potential for a global-scale power grid blackout.<br><br>
+                            <b>Videos on the 1989 Quebec Blackout:</b><br>
+                            Historical documentaries or news recaps detailing the March 1989 solar storm that caused a total collapse of the Hydro-Québec power grid, leaving millions without electricity.<br><br>
+                            <span class="text-cyan-300 font-semibold">Through the Eyes of Earthlings:</span> These stories highlight the vulnerability of our technology and the societal and financial consequences experienced by the public and infrastructure operators.
+                        </p>
+                        <button id="catastrophe-video-btn" class="mt-4 px-6 py-2 bg-cyan-400 hover:bg-cyan-300 text-[#1e2340] font-bold rounded-full shadow-lg transition-colors">Watch Video</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="cme" class="relative w-full min-h-[400px] flex items-center justify-center my-16 overflow-hidden">
+            <video class="absolute inset-0 w-full h-full object-cover z-0 opacity-80" autoplay loop muted playsinline aria-hidden="true">
+                <source src="c:/Users/Kiran/Downloads/Sun Launches Spectacular Coronal Mass Ejection in 4K 60fps - Wonder of Science (720p, h264).mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="absolute inset-0 bg-gradient-to-b from-black/70 to-black/60 z-10"></div>
+            <div class="relative z-20 flex flex-col items-center justify-center text-center px-4 py-16">
+                <h2 class="font-orbitron text-3xl md:text-4xl text-cyan-300 mb-4 drop-shadow-lg">Coronal Mass Ejection (CME)</h2>
+                <p class="text-cyan-100 text-lg max-w-2xl drop-shadow mb-6">A coronal mass ejection (CME) is a massive burst of solar wind and magnetic fields rising above the solar corona or being released into space. CMEs can impact Earth's magnetosphere, causing geomagnetic storms and auroras.</p>
+                <p id="cme-desc" class="text-cyan-200 text-base max-w-3xl mx-auto leading-relaxed bg-black/40 rounded-lg p-4 shadow mt-2 opacity-0 translate-y-8 transition-all duration-1000">
+Coronal Mass Ejections (CMEs) are large expulsions of plasma and magnetic field from the Sun’s corona. They can eject billions of tons of coronal material and carry an embedded magnetic field (frozen in flux) that is stronger than the background solar wind interplanetary magnetic field (IMF) strength. CMEs travel outward from the Sun at speeds ranging from slower than 250 kilometers per second (km/s) to as fast as near 3000 km/s. The fastest Earth-directed CMEs can reach our planet in as little as 15-18 hours. Slower CMEs can take several days to arrive. They expand in size as they propagate away from the Sun and larger CMEs can reach a size comprising nearly a quarter of the space between Earth and the Sun by the time it reaches our planet.<br><br>
+The more explosive CMEs generally begin when highly twisted magnetic field structures (flux ropes) contained in the Sun’s lower corona become too stressed and realign into a less tense configuration – a process called magnetic reconnection. This can result in the sudden release of electromagnetic energy in the form of a solar flare; which typically accompanies the explosive acceleration of plasma away from the Sun – the CME. These types of CMEs usually take place from areas of the Sun with localized fields of strong and stressed magnetic flux; such as active regions associated with sunspot groups. CMEs can also occur from locations where relatively cool and denser plasma is trapped and suspended by magnetic flux extending up to the inner corona - filaments and prominences. When these flux ropes reconfigure, the denser filament or prominence can collapse back to the solar surface and be quietly reabsorbed, or a CME may result. CMEs travelling faster than the background solar wind speed can generate a shock wave. These shock waves can accelerate charged particles ahead of them – causing increased radiation storm potential or intensity.
+</p>
+            </div>
+        </section>
+        <section id="gallery" class="section gallery max-w-5xl mx-auto my-8 p-6 bg-white/5 rounded-xl shadow-lg backdrop-blur-md">
+            <h2 class="font-orbitron text-2xl md:text-3xl text-cyan-300 mb-4">Gallery</h2>
+            <div class="gallery-grid grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=400&q=80" alt="Aurora Borealis" class="rounded-lg shadow-md hover:shadow-cyan-400/40 transition-all aspect-video object-cover">
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Satellite in Space" class="rounded-lg shadow-md hover:shadow-cyan-400/40 transition-all aspect-video object-cover">
+                <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=400&q=80" alt="Space Weather Map" class="rounded-lg shadow-md hover:shadow-cyan-400/40 transition-all aspect-video object-cover">
+                <!-- Add more images as needed -->
+            </div>
+        </section>
+    </main>
+    <footer class="text-center py-6 bg-[#112240] text-cyan-200 text-sm shadow-inner dark:bg-[#0a1026] dark:text-cyan-400">
+        <p>&copy; 2024 Stellar Stories. All rights reserved.</p>
+        <p class="mt-1 text-cyan-400 font-semibold aurora-glow">Made for the Stellar Stories Challenge</p>
+    </footer>
+    <!-- Modal for Catastrophe Video -->
+    <div id="catastrophe-modal" class="fixed inset-0 bg-black/80 flex items-center justify-center z-50 hidden">
+        <div class="relative w-full max-w-3xl mx-auto p-4">
+            <button id="close-catastrophe-modal" class="absolute top-2 right-2 text-white text-3xl font-bold z-10">&times;</button>
+            <video id="catastrophe-video" class="w-full h-auto rounded-lg shadow-2xl bg-black" controls autoplay>
+                <source src="c:/Users/Kiran/Downloads/invideo-ai-1080 You’ve Never Seen Auroras Like This! 2025-10-04.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+    <!-- Modal for Story Videos -->
+    <div id="story-video-modal" class="fixed inset-0 bg-black/80 flex items-center justify-center z-50 hidden">
+        <div class="relative w-full max-w-3xl mx-auto p-4">
+            <button id="close-story-video-modal" class="absolute top-2 right-2 text-white text-3xl font-bold z-10">&times;</button>
+            <video id="story-video-player" class="w-full h-auto rounded-lg shadow-2xl bg-black" controls autoplay>
+                <source src="" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+    <script>
+    // Starfield animation for hero background
+    const canvas = document.getElementById('star-canvas');
+    if (canvas) {
+        const ctx = canvas.getContext('2d');
+        let w, h;
+        function resize() {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = document.querySelector('.hero').offsetHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+        const numStars = 120;
+        const stars = Array.from({length: numStars}, () => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: Math.random() * 1.2 + 0.3,
+            dx: (Math.random() - 0.5) * 0.15,
+            dy: (Math.random() - 0.5) * 0.15,
+            alpha: Math.random() * 0.5 + 0.5
+        }));
+        function draw() {
+            ctx.clearRect(0, 0, w, h);
+            for (const s of stars) {
+                ctx.save();
+                ctx.globalAlpha = s.alpha;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, 2 * Math.PI);
+                ctx.fillStyle = '#fff';
+                ctx.shadowColor = '#00fff7';
+                ctx.shadowBlur = 8;
+                ctx.fill();
+                ctx.restore();
+                s.x += s.dx;
+                s.y += s.dy;
+                if (s.x < 0) s.x = w; if (s.x > w) s.x = 0;
+                if (s.y < 0) s.y = h; if (s.y > h) s.y = 0;
+            }
+            requestAnimationFrame(draw);
+        }
+        draw();
+    }
+
+    // Smooth scrolling for navbar
+    document.querySelectorAll('.main-nav a').forEach(link => {
+        link.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href.startsWith('#')) {
+                e.preventDefault();
+                document.querySelector(href).scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+
+    // Highlight active navbar link on scroll
+    const sections = document.querySelectorAll('main section');
+    const navLinks = document.querySelectorAll('.main-nav a');
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 80;
+            if (pageYOffset >= sectionTop) {
+                current = section.getAttribute('id');
+            }
+        });
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + current) {
+                link.classList.add('active');
+            }
+        });
+    });
+
+    // Animate Space Weather cards on hover
+    document.querySelectorAll('.weather-card').forEach(card => {
+        card.addEventListener('mouseenter', () => {
+            card.classList.add('active');
+        });
+        card.addEventListener('mouseleave', () => {
+            card.classList.remove('active');
+        });
+    });
+
+    // Lightbox for Gallery
+    const galleryImgs = document.querySelectorAll('.gallery-grid img');
+    galleryImgs.forEach(img => {
+        img.style.cursor = 'pointer';
+        img.addEventListener('click', () => {
+            const overlay = document.createElement('div');
+            overlay.className = 'lightbox-overlay fixed inset-0 bg-black/90 flex items-center justify-center z-50';
+            overlay.innerHTML = `
+                <img src="${img.src}" alt="${img.alt}" class="max-w-full max-h-[90vh] rounded-lg shadow-2xl border-4 border-cyan-400 bg-black" style="object-fit:contain;">
+                <span class="close absolute top-4 right-8 text-white text-4xl font-bold cursor-pointer select-none">&times;</span>
+            `;
+            document.body.appendChild(overlay);
+            overlay.querySelector('.close').onclick = () => overlay.remove();
+            overlay.onclick = (e) => { if (e.target === overlay) overlay.remove(); };
+        });
+    });
+
+    // Dark mode toggle with aurora glow
+    const darkToggle = document.getElementById('dark-toggle');
+    const darkToggleIcon = document.getElementById('dark-toggle-icon');
+    // Get initial mode from localStorage, else system
+    let darkMode;
+    if (localStorage.getItem('stellar-dark') !== null) {
+        darkMode = localStorage.getItem('stellar-dark') === 'true';
+    } else {
+        darkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+    function setDarkMode(on) {
+        if (on) {
+            document.documentElement.classList.add('dark');
+            darkToggleIcon.textContent = '☀️';
+        } else {
+            document.documentElement.classList.remove('dark');
+            darkToggleIcon.textContent = '🌙';
+        }
+    }
+    setDarkMode(darkMode);
+    darkToggle.addEventListener('click', () => {
+        darkMode = !darkMode;
+        setDarkMode(darkMode);
+        localStorage.setItem('stellar-dark', darkMode);
+    });
+    // Aurora glow effect
+    document.querySelectorAll('.aurora-glow').forEach(el => {
+        el.classList.add('shadow-[0_0_24px_4px_rgba(0,255,247,0.5),0_0_48px_8px_rgba(0,255,179,0.3)]');
+    });
+
+    // Zoom-in animation for story events on scroll
+    const storyEvents = document.querySelectorAll('.story-event');
+    const observer = new window.IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('scale-105', 'opacity-100', 'transition-transform', 'duration-700');
+        } else {
+          entry.target.classList.remove('scale-105', 'opacity-100');
+        }
+      });
+    }, { threshold: 0.4 });
+    storyEvents.forEach(ev => {
+      ev.classList.add('opacity-80', 'scale-95');
+      observer.observe(ev);
+    });
+
+    // CME paragraph scroll-in animation
+    const cmeDesc = document.getElementById('cme-desc');
+    if (cmeDesc) {
+      const cmeObserver = new window.IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            cmeDesc.classList.remove('opacity-0', 'translate-y-8');
+            cmeDesc.classList.add('opacity-100', 'translate-y-0');
+          }
+        });
+      }, { threshold: 0.4 });
+      cmeObserver.observe(cmeDesc);
+    }
+
+    // Catastrophe video modal logic
+    const catastropheBtn = document.getElementById('catastrophe-video-btn');
+    const catastropheModal = document.getElementById('catastrophe-modal');
+    const closeCatastropheModal = document.getElementById('close-catastrophe-modal');
+    const catastropheVideo = document.getElementById('catastrophe-video');
+    if (catastropheBtn && catastropheModal && closeCatastropheModal && catastropheVideo) {
+        catastropheBtn.onclick = () => {
+            catastropheModal.classList.remove('hidden');
+            catastropheVideo.currentTime = 0;
+            catastropheVideo.play();
+        };
+        closeCatastropheModal.onclick = () => {
+            catastropheModal.classList.add('hidden');
+            catastropheVideo.pause();
+        };
+        catastropheModal.onclick = (e) => {
+            if (e.target === catastropheModal) {
+                catastropheModal.classList.add('hidden');
+                catastropheVideo.pause();
+            }
+        };
+    }
+
+    // Story video modal logic
+    const storyVideoBtns = document.querySelectorAll('.story-video-btn');
+    const storyVideoModal = document.getElementById('story-video-modal');
+    const closeStoryVideoModal = document.getElementById('close-story-video-modal');
+    const storyVideoPlayer = document.getElementById('story-video-player');
+    storyVideoBtns.forEach(btn => {
+        btn.onclick = () => {
+            const videoSrc = btn.getAttribute('data-video');
+            storyVideoPlayer.querySelector('source').src = videoSrc;
+            storyVideoPlayer.load();
+            storyVideoModal.classList.remove('hidden');
+            storyVideoPlayer.currentTime = 0;
+            storyVideoPlayer.play();
+        };
+    });
+    if (closeStoryVideoModal && storyVideoModal && storyVideoPlayer) {
+        closeStoryVideoModal.onclick = () => {
+            storyVideoModal.classList.add('hidden');
+            storyVideoPlayer.pause();
+        };
+        storyVideoModal.onclick = (e) => {
+            if (e.target === storyVideoModal) {
+                storyVideoModal.classList.add('hidden');
+                storyVideoPlayer.pause();
+            }
+        };
+    }
+    </script>
+</body>
+</html>
